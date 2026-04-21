@@ -1,0 +1,252 @@
+/* Variables */
+:root {
+  --primary-color: #9356DC;
+  --secondary-color: #FF79DA;
+  --tertiary-color: #99E2D0;
+  --background-color: #f6f6f6;
+  --white: #ffffff;
+  --text-dark: #353535;
+  --text-light: #7e7e7e;
+}
+
+.menuPage {
+  font-family: 'Roboto', sans-serif;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--white);
+  position: relative;
+}
+
+.backButton {
+  position: absolute;
+  left: 20px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.logo {
+  font-family: 'Shrikhand', cursive;
+  font-size: 28px;
+  color: var(--text-dark);
+}
+
+/* Hero Image */
+.heroImage {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  height: 338px;
+}
+
+.heroImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Menu Content */
+.menuContent {
+  background-color: var(--background-color);
+  border-radius: 40px 40px 0 0;
+  margin-top: -50px;
+  position: relative;
+  padding: 30px 20px 40px;
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Menu Header */
+.menuHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  gap:10px;
+}
+
+.restaurantName {
+  font-family: 'Shrikhand', cursive;
+  font-size: 26px;
+  color: var(--text-dark);
+}
+
+/* Like Button */
+.heartIcon {
+  position: relative;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+}
+
+.heartSvg {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  color: #666;
+}
+
+.heartSvg:hover {
+  transform: scale(1.1);
+}
+.liked .heartSvg {
+  color: transparent;
+} 
+
+/* Menu Section */
+.menuSection {
+  margin-bottom: 30px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.sectionUnderline {
+  width: 40px;
+  height: 3px;
+  background: var(--tertiary-color);
+  margin-bottom: 15px;
+}
+
+/* Menu Item */
+.menuItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  background-color: var(--white);
+  border-radius: 15px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.menuItemContent {
+  padding: 15px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.itemName {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemDescription {
+  font-size: 14px;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuItemRight {
+  display: flex;
+  align-items: stretch;
+}
+
+.itemPrice {
+  display: flex;
+  align-items: flex-end;
+  padding: 15px 15px 15px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  transition: padding-right 0.3s ease;
+}
+
+
+.menuItem:hover .itemPrice,
+.menuItem.selected .itemPrice {
+  padding-right: 10px;
+}
+
+@keyframes rotateCheck {
+  from {
+    transform: rotate(-180deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Order Button */
+.orderButtonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.orderButton {
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  color: var(--white);
+  border: none;
+  padding: 15px 50px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(147, 86, 220, 0.4);
+  transition: all 0.3s ease;
+}
+
+.orderButton:hover {
+  box-shadow: 0 6px 20px rgba(147, 86, 220, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .menuContent {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
